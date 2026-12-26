@@ -1,0 +1,12 @@
+# ESP32-3248S035R 4 MB flash layout (matched to HUD project)
+#   nvs       0x9000..0xDFFF   20 KB   Wi-Fi, hub config, brightness, touch cal
+#   phy_init  0xE000..0xEFFF    4 KB   RF calibration
+#   factory   0x10000..0x30FFFF  3 MB  application (no OTA, maximum headroom)
+#   littlefs  0x310000..0x3EFFFF 896 KB optional local cache
+#   coredump  0x3F0000..0x3FFFFF  64 KB crash dump
+# Name,     Type, SubType,  Offset,   Size,     Flags
+nvs,        data, nvs,      0x9000,   0x5000,
+phy_init,   data, phy,      0xE000,   0x1000,
+factory,    app,  factory,  0x10000,  0x300000,
+littlefs,   data, spiffs,   0x310000, 0xE0000,
+coredump,   data, coredump, 0x3F0000, 0x10000,

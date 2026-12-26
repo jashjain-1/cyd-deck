@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KT3 Desk — Companion</title>
+<link rel="stylesheet" href="/styles.css">
+</head><body>
+<header><div><h1>KT3 Desk Companion</h1><div class="sub">Weather · NSE/BSE · Calendar · PC telemetry · Settings</div></div><div class="sub" id="clock">—</div></header>
+<div class="wrap"><div class="grid">
+<div>
+  <div class="card"><h2><span>Location &amp; display</span><span class="pill" id="liveplace">—</span></h2>
+    <div class="row"><div><label>Auto-detect location</label><select id="auto_location"><option value="1">On (Windows / IP auto)</option><option value="0">Off (manual pin)</option></select></div>
+      <div style="display:flex;align-items:flex-end"><button id="redetect" style="width:100%">Re-detect Location</button></div></div>
+    <label>Search city / area (overrides auto)</label><input id="geoq" placeholder="e.g. Mulund, Mumbai, Thane, Navi Mumbai">
+    <div class="results" id="geores"></div>
+    <div class="row"><div><label>Place label</label><input id="place"></div><div><label>Timezone</label><input id="tz"></div></div>
+    <div class="row"><div><label>Latitude</label><input id="lat" type="number" step="0.0001"></div><div><label>Longitude</label><input id="lon" type="number" step="0.0001"></div></div>
+    <div class="row3"><div><label>Units</label><select id="units"><option value="metric">Metric (°C, km/h)</option><option value="imperial">Imperial (°F, mph)</option></select></div>
+      <div><label>Clock</label><select id="clock24"><option value="1">24-hour</option><option value="0">12-hour</option></select></div>
+      <div><label>Forecast days</label><select id="forecast_days"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
+    <div class="row"><div><label>Clock source</label><input id="tzsrc" value="PC hub (auto)" disabled></div><div><label>Kindle display</label><input value="Landscape 800x600 (fixed)" disabled></div></div>
+  </div>
+  <div class="card"><h2><span>Stocks to watch</span><span class="pill" id="count">0 / 10</span></h2>
+    <label>Search NSE / BSE / index symbol</label><input id="symq" placeholder="e.g. RELIANCE, TCS, NIFTY, ^NSEI, INFY.NS">
+    <div class="results" id="symres"></div>
+    <div id="stocks"></div>
+    <div class="hint">Up to 10 entries. Tap any stock or index on the Kindle for 1D / 1W / 1M / 1Y history.</div>
+    <label style="margin-top:18px">Winners / losers universe (NSE symbols, comma separated, max 30)</label>
+    <textarea id="universe" placeholder="RELIANCE.NS,TCS.NS,HDFCBANK.NS,..."></textarea>
+  </div>
+  <div class="card"><h2><span>Microsoft Teams &amp; Media</span><span class="pill" id="tm_pill">—</span></h2>
+    <div class="row"><div><label>PC Media sync (SMTC + Art)</label><select id="media"><option value="1">On (USB / Hub SMTC)</option><option value="0">Off</option></select></div>
+      <div><label>Teams &amp; Assignments sync</label><select id="teams_enabled"><option value="1">On</option><option value="0">Off</option></select></div></div>
+    <div class="row" style="margin-top:12px"><div><button id="tm_login" style="width:100%">Connect Microsoft Teams</button></div>
+      <div><button id="tm_logout" style="width:100%">Disconnect Teams</button></div></div>
+    <div id="tm_box" class="hint" style="margin-top:10px">Not connected. Click Connect to get a Microsoft device login code.</div>
+    <div class="row" style="margin-top:8px"><div><label>Azure Client ID (blank = default CLI)</label><input id="ms_client_id" placeholder="Optional custom app ID"></div>
+      <div><label>Tenant (default common)</label><input id="ms_tenant" placeholder="common"></div></div>
+  </div>
+  <div class="card"><h2><span>Pinned Desk Note / Reference</span><span class="pill" id="pin_pill">-</span></h2>
+    <label>Text shown on the Kindle PINNED REFERENCE page (up to 270 chars)</label>
+    <textarea id="pin_note" placeholder="Pinned notes, formulas, reminders..."></textarea>
+    <div class="row" style="margin-top:10px"><div><button id="pin_save" style="width:100%">Pin to Kindle</button></div>
+      <div><button id="pin_refresh" style="width:100%">Reload</button></div></div>
+    <div class="hint" id="pin_msg" style="margin-top:8px">Use PC Deck &gt; MACRO &gt; PIN SCREENSHOT to pin the current clipboard image.</div>
+  </div>
+  <div class="card"><h2>Calendar (ICS fallback)</h2>
+    <label>Google Calendar secret iCal URLs (one per line)</label><textarea id="ics" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"></textarea>
+  </div>
+</div>
+<div>
+  <div class="card"><h2>Refresh</h2>
+    <div class="row3"><div><label>Weather (s)</label><input id="weather_refresh" type="number" min="10" max="3600"></div>
+      <div><label>Stocks (s)</label><input id="stocks_refresh" type="number" min="10" max="600"></div>
+      <div><label>Calendar (s)</label><input id="cal_refresh" type="number" min="30" max="7200"></div></div>
+  </div>
+  <div class="card"><h2>PC telemetry</h2>
+    <div class="row"><div><label>CPU override (blank = auto)</label><input id="cpu_name" placeholder="Auto-detected"></div><div><label>CPU temp source</label><select id="lhm"><option value="0">Auto (WMI Thermal)</option><option value="1">LibreHardwareMonitor + WMI</option></select></div></div>
+    <div class="row"><div><label>Cores (0 = auto)</label><input id="cpu_cores" type="number"></div><div><label>Threads (0 = auto)</label><input id="cpu_threads" type="number"></div></div>
+    <div class="hint" id="hwhint">Hardware specs, RAM type/speed, Wi-Fi SSID, GPU, battery and NVMe GB are auto-probed from Windows.</div>
+  </div>
+  <div class="card"><h2>Connection</h2>
+    <div class="row"><div><label>Hub bind (USB IP)</label><input id="bind"></div><div><label>Hub port</label><input id="port" type="number"></div></div>
+    <div class="row"><div><label>UI bind</label><input id="ui_bind"></div><div><label>UI port</label><input id="ui_port" type="number"></div></div>
+    <label>Token (Kindle hub_token)</label><input id="token">
+    <div class="hint">Bind/port changes apply after restarting kt3hub. Place, units, stocks, refresh and PC options apply live.</div>
+  </div>
+  <div class="card"><h2>Live status</h2><div id="status" class="hint">—</div></div>
+</div></div>
+<div class="bar"><button class="solid" id="save">Save settings</button><span id="msg"></span></div>
+</div>
+<script src="/app.js"></script>
+</body></html>

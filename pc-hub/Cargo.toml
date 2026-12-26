@@ -1,0 +1,12 @@
+[package]
+name = "kt3hub"
+version = "0.1.0"
+edition = "2021"
+description = "Local Windows PC companion hub for CYD Deck (ESP32-3248S035R) and Kindle KT3 dashboards: telemetry, media/artwork, weather, markets, radar, and comms"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

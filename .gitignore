@@ -1,0 +1,24 @@
+# Build outputs
+firmware/.pio/
+firmware/previews/
+pc-hub/target/
+*.elf
+*.bin
+*.exe
+*.ppm
+
+# Secrets and local config
+firmware/include/secrets.h
+hub.conf
+*.key
+*.pem
+
+# Python / OS / IDE
+__pycache__/
+*.pyc
+.venv/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
